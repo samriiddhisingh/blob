@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>BLOB.IO</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="screen">
+    <div class="menu-card">
+      <h1 class="title">BLOB<span class="dot">.</span>IO</h1>
+      <p class="subtitle">Grow. Absorb. Dominate.</p>
+      <div class="field">
+        <label for="nameInput">Your Name</label>
+        <input id="nameInput" type="text" maxlength="16" placeholder="Enter name" value="Player" />
+      </div>
+      <button id="playBtn" class="btn primary">Play</button>
+      <button id="howBtn" class="btn">How to Play</button>
+      <button id="settingsBtn" class="btn">Settings</button>
+      <div class="best">Best Mass: <span id="bestMass">0</span></div>
+    </div>
+  </div>
+
+  <div id="howto" class="screen hidden">
+    <div class="menu-card">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Move your mouse (or drag on mobile) to control your blob.</li>
+        <li>Eat food to grow bigger.</li>
+        <li>Absorb smaller blobs by touching them.</li>
+        <li>Avoid larger blobs - they can absorb you.</li>
+        <li>Become the largest blob in the arena.</li>
+      </ul>
+      <button id="backFromHow" class="btn">Back</button>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hidden">
+    <div class="menu-card">
+      <h2>Settings</h2>
+      <div class="setting-row">
+        <label>Sound</label>
+        <button id="soundToggle" class="btn small">On</button>
+      </div>
+      <div class="setting-row">
+        <label>Show Minimap</label>
+        <button id="minimapToggle" class="btn small">On</button>
+      </div>
+      <div class="setting-row">
+        <label>Graphics</label>
+        <button id="graphicsToggle" class="btn small">High</button>
+      </div>
+      <button id="backFromSettings" class="btn">Back</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="screen hidden">
+    <div class="menu-card">
+      <h2>Game Over</h2>
+      <div class="stats">
+        <div>Final Mass: <span id="finalMass">0</span></div>
+        <div>Survival Time: <span id="finalTime">0s</span></div>
+        <div>Final Rank: <span id="finalRank">#1</span></div>
+        <div>Best Mass: <span id="finalBest">0</span></div>
+      </div>
+      <button id="restartBtn" class="btn primary">Restart</button>
+      <button id="menuBtn" class="btn">Main Menu</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div>Mass: <span id="hudMass">20</span></div>
+        <div>Rank: <span id="hudRank">#1</span></div>
+      </div>
+      <button id="pauseBtn" class="btn small">Pause</button>
+    </div>
+    <div id="leaderboard" class="leaderboard"></div>
+    <canvas id="minimap"></canvas>
+  </div>
+
+  <div id="paused" class="screen hidden">
+    <div class="menu-card">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="btn primary">Resume</button>
+      <button id="quitBtn" class="btn">Quit to Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
